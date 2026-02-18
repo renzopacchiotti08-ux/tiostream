@@ -1,0 +1,46 @@
+
+}
+.msg {
+  margin-bottom: 6px;
+}
+.user {
+  color: #bf94ff;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<video id="cam" autoplay muted></video>
+
+<div id="overlay">
+  <div id="live">🔴 LIVE</div>
+  <div id="chat"></div>
+</div>
+
+<script>
+const video = document.getElementById("cam");
+navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+.then(stream => video.srcObject = stream);
+
+const users = ["cami_22","love_stream","luli_89","nacho_tv","fan123"];
+const msgs = [
+  "beso beso 😘",
+  "hacen linda pareja 💕",
+  "ayyy que lindos 😍",
+  "se nota la química 🔥",
+  "saluden porfa 💜"
+];
+
+setInterval(() => {
+  const chat = document.getElementById("chat");
+  const div = document.createElement("div");
+  div.className = "msg";
+  div.innerHTML = `<span class="user">${users[Math.floor(Math.random()*users.length)]}</span>: ${msgs[Math.floor(Math.random()*msgs.length)]}`;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}, 2000);
+</script>
+
+</body>
+</html>
